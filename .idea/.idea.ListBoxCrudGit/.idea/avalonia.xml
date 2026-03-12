@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="ListBoxCrudGit/ViewModels/ConfirmationWindowViewModel.axaml" value="ListBoxCrudGit/ListBoxCrudGit.csproj" />
+        <entry key="ListBoxCrudGit/Views/CharacterSummaryView.axaml" value="ListBoxCrudGit/ListBoxCrudGit.csproj" />
+        <entry key="ListBoxCrudGit/Views/ConfirmationWindow.axaml" value="ListBoxCrudGit/ListBoxCrudGit.csproj" />
+        <entry key="ListBoxCrudGit/Views/EditWindow.axaml" value="ListBoxCrudGit/ListBoxCrudGit.csproj" />
+        <entry key="ListBoxCrudGit/Views/MainWindow.axaml" value="ListBoxCrudGit/ListBoxCrudGit.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

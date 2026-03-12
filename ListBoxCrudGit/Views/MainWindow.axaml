@@ -1,0 +1,70 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ListBoxCrudGit.ViewModels"
+        xmlns:views="clr-namespace:ListBoxCrudGit.Views"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="650"
+        x:Class="ListBoxCrudGit.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="ListBoxCrudGit"
+        x:CompileBindings="False"
+        >
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+    
+    <ScrollViewer>
+<StackPanel Margin="10" Spacing="10">
+<TextBlock Text="Zbrodnia i kara" FontSize="35" Margin="10"/>
+    <!-- Formularz dodawania bohatera -->
+
+    <TextBlock Text="Dodaj nowego bohatera" FontWeight="Bold"
+               Margin="0,0,0,8"/>
+    <TextBox Watermark="Imię i Nazwisko"
+             Text="{Binding NewName}"/>
+    <TextBox Watermark="Rola"
+         Text="{Binding NewRole}"/>
+
+	<TextBox Watermark="Opis postaci"
+         Text="{Binding NewDescription}"
+         AcceptsReturn="True"
+         Height="60"
+         TextWrapping="Wrap"
+         
+         />
+    <StackPanel Orientation="Horizontal" Spacing="10" Margin="10">
+          <Button Content="Dodaj bohatera" 
+                    Command="{Binding AddCommand}"
+                    Margin="0,0,0,20"
+                    Background="GreenYellow"
+                    />
+          <Button Content="Zapisz do pliku JSON" 
+                  Command="{Binding SaveCommand}"
+                  Margin="0,0,0,20"
+                  Background="Chocolate"
+                  Foreground="AntiqueWhite"
+          /> 
+          
+    </StackPanel>
+  
+    
+
+     <ListBox ItemsSource="{Binding Characters}" >
+               <ListBox.ItemTemplate>
+                   <DataTemplate>
+                       <views:CharacterSummaryView/>
+                   </DataTemplate>
+               </ListBox.ItemTemplate> 
+          </ListBox>
+
+   
+
+</StackPanel>
+  
+    </ScrollViewer> 
+</Window>

@@ -1,0 +1,35 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:models="clr-namespace:ListBoxCrudGit.Models"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ListBoxCrudGit.Views.CharacterSummaryView"
+             x:DataType="models:Character"
+             xmlns:vm="clr-namespace:ListBoxCrudGit.ViewModels">
+<StackPanel Width="400" Spacing="5">
+        <TextBlock Text="{Binding Name}" 
+                   FontWeight="Bold"/>
+        <TextBlock Text="{Binding Role}" 
+                   FontStyle="Italic"/>
+        <TextBlock Text="{Binding Description}"
+                   TextWrapping="Wrap"/>
+                          
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Content="Edytuj" 
+                    HorizontalAlignment="Left"
+                    Background="Aqua"
+                    Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).EditCommand }"
+                    CommandParameter="{Binding}"
+            />
+            <Button Content="Usuń" 
+                    HorizontalAlignment="Left"
+                    Background="Red"
+                    Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).DeleteCommand}"
+                    CommandParameter="{Binding}"
+            />
+                               
+        </StackPanel>
+                          
+    </StackPanel>
+</UserControl>
